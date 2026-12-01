@@ -159,9 +159,9 @@ Tenant C
 
 ### المؤسسات والإعدادات
 
-- [ ] `tenants`
+- [x] `tenants`
 - [ ] `tenant_settings`
-- [ ] `organization_units`
+- [x] `organization_units`
 - [ ] `unit_settings`
 - [ ] `academic_years`
 - [ ] `terms`
@@ -172,10 +172,10 @@ Tenant C
 
 - [ ] `users`
 - [ ] `user_identities`
-- [ ] `roles`
-- [ ] `permissions`
-- [ ] `role_permissions`
-- [ ] `user_role_scopes`
+- [x] `roles`
+- [x] `permissions`
+- [x] `role_permissions`
+- [x] `user_role_scopes`
 - [x] `refresh_tokens` بشكل أولي
 - [ ] `device_tokens`
 - [ ] `login_attempts`
@@ -357,11 +357,11 @@ tests
 - [ ] Access token قصير العمر.
 - [ ] إلغاء جميع الجلسات من لوحة الإدارة.
 - [ ] OTP لاستعادة الحساب وتأكيد الهاتف.
-- [ ] RBAC مرتبط بنطاق `organization_unit`.
+- [~] RBAC مرتبط بنطاق `organization_unit`.
 - [ ] سياسات دقيقة للطالب والرحلة والحافلة.
 - [ ] Rate limiting لتسجيل الدخول وOTP.
 - [ ] سجل تدقيق لتغيير الصلاحيات.
-- [ ] اختبارات عزل Tenant واختبارات تصعيد الصلاحيات.
+- [~] اختبارات عزل Tenant واختبارات تصعيد الصلاحيات.
 
 ## 10. محرك الرحلات
 
@@ -659,6 +659,8 @@ sos.triggered
 
 ### Integration
 
+- [x] Migration على قاعدة فارغة وترقية بيانات Legacy.
+- [x] سماح Tenant Admin ورفض Parent لمسارات الإدارة آليًا.
 - [ ] PostgreSQL repositories.
 - [ ] Redis وqueues.
 - [ ] REST API وWebSocket.
@@ -726,11 +728,11 @@ sos.triggered
 
 ### المرحلة 1 — أساس Multi-Tenant والصلاحيات
 
-- [ ] migrations للجداول الأساسية.
-- [ ] Tenant context وorganization hierarchy.
-- [ ] RBAC scoped permissions.
-- [ ] ترحيل البيانات الحالية إلى Tenant تجريبي.
-- [ ] اختبارات العزل.
+- [x] migrations للجداول الأساسية.
+- [x] Tenant context وorganization hierarchy.
+- [~] RBAC scoped permissions.
+- [x] ترحيل البيانات الحالية إلى Tenant تجريبي.
+- [~] اختبارات العزل.
 
 **شرط الإنجاز:** مستخدم المؤسسة يرى فروعه ومدارسه فقط، ومستخدم المدرسة لا يستطيع الوصول لمدرسة أخرى.
 
@@ -825,10 +827,11 @@ sos.triggered
 
 ### الخطوة التالية المعتمدة
 
-- [ ] تصميم وتنفيذ Migration المرحلة الأولى لـ`tenants` و`organization_units` و`user_role_scopes`.
+- [x] تصميم وتنفيذ Migration المرحلة الأولى لـ`tenants` و`organization_units` و`user_role_scopes`.
+- [x] نشر Migration على بيئة الاختبار مع نسخة احتياطية واختبار ولي الأمر والمشرف.
 - [ ] إنشاء Tenant تجريبي يحتوي منظمة وفرعين ومدارس متعددة.
-- [ ] ترحيل الحسابات والطلاب والحافلات الحالية إلى الـTenant التجريبي.
-- [ ] بناء أول endpoints للهيكل الإداري والصلاحيات.
+- [x] ترحيل الحسابات والطلاب والحافلات الحالية إلى الـTenant التجريبي.
+- [x] بناء أول endpoints للهيكل الإداري والصلاحيات.
 - [ ] بدء لوحة RASED Admin بعد ثبات العقود.
 
 ## 26. قرارات ما زالت مفتوحة
@@ -861,4 +864,5 @@ sos.triggered
 
 | التاريخ | الإصدار | التغيير |
 |---|---|---|
+| 2026-12-01 | 1.1 | تنفيذ ونشر أساس Multi-Tenant وRBAC الأولي واختبارات Migration ومسارات الإدارة |
 | 2026-12-01 | 1.0 | إنشاء الخطة الرئيسية واعتماد Multi-Tenant وIoT وNotification abstraction وPostgreSQL للشات |
