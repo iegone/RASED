@@ -21,6 +21,22 @@ docker compose up -d --build
 curl -fsS http://127.0.0.1:8092/health
 ```
 
+## Tenant administrator bootstrap
+
+Create or rotate a tenant administrator from the server without placing credentials in source control:
+
+```bash
+ADMIN_PHONE="+968..." \
+ADMIN_NAME="Tenant administrator" \
+ADMIN_PASSWORD="a-long-random-password" \
+TENANT_CODE="rased-pilot" \
+docker compose exec -T \
+  -e ADMIN_PHONE -e ADMIN_NAME -e ADMIN_PASSWORD -e TENANT_CODE \
+  api node --input-type=module < scripts/create-tenant-admin.mjs
+```
+
+Keep the password in the server secrets directory and never in an `EXPO_PUBLIC_` variable.
+
 ## Secrets
 
 Run `scripts/create-secrets.sh` once before the first start. Secret files are kept in `server/secrets/`, ignored by Git, and mounted under `/run/secrets/` in the containers.
