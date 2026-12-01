@@ -1,38 +1,43 @@
 {
   "expo": {
-    "name": "VOS-Bus",
-    "slug": "VOS-Bus",
+    "name": "RASED",
+    "slug": "rased",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "vosbus",
-    "userInterfaceStyle": "automatic",
+    "icon": "./assets/images/rased-logo.png",
+    "scheme": "rased",
+    "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/rased-logo.png",
+      "bundleIdentifier": "com.iegone.rased",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.iegone.rased",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#075C54",
+        "foregroundImage": "./assets/images/rased-logo.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "server",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/rased-logo.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#0A554B",
+          "image": "./assets/images/rased-logo.png",
+          "imageWidth": 110
         }
-      ]
+      ],
+      "expo-image",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,

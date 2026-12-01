@@ -1,0 +1,29 @@
+import { useState } from 'react';
+import { Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { DetailScreen } from '@/components/detail-screen';
+import { colors } from '@/constants/app-theme';
+
+export function SettingsFormScreen({ type }: { type: 'account' | 'password' | 'notifications' | 'language' | 'cards' | 'support' }) {
+  if (type === 'notifications') return <Notifications />;
+  if (type === 'language') return <Language />;
+  if (type === 'cards') return <Cards />;
+  if (type === 'support') return <Support />;
+  const password = type === 'password';
+  return <DetailScreen title={password ? 'تغيير كلمة المرور' : 'بيانات الحساب'}>
+    {!password ? <><Field label="الاسم" value="محمد أحمد" /><Field label="رقم الهاتف" value="+968 9XXX XXXX" /><Field label="البريد الإلكتروني" value="parent@example.com" /></> : <><Field label="كلمة المرور الحالية" value="••••••••" secure /><Field label="كلمة المرور الجديدة" value="••••••••" secure /><Field label="تأكيد كلمة المرور" value="••••••••" secure /></>}
+    <PrimaryButton title="حفظ التغييرات" />
+  </DetailScreen>;
+}
+
+function Field({ label, value, secure }: { label: string; value: string; secure?: boolean }) { return <View><Text style={styles.label}>{label}</Text><TextInput defaultValue={value} secureTextEntry={secure} style={styles.input} textAlign="right" /></View>; }
+function PrimaryButton({ title }: { title: string }) { return <Pressable style={styles.button}><Text style={styles.buttonText}>{title}</Text></Pressable>; }
+function Notifications() { const [enabled, setEnabled] = useState([true, true, true, false]); const labels = ['بدء وانتهاء الرحلة', 'صعود ونزول الأبناء', 'اقتراب الحافلة', 'رسائل المدرسة']; return <DetailScreen title="إعدادات التنبيهات">{labels.map((label, index) => <View key={label} style={styles.row}><Switch value={enabled[index]} onValueChange={(value) => setEnabled(enabled.map((item, i) => i === index ? value : item))} trackColor={{ false: '#D6DEDC', true: '#8AC9BD' }} thumbColor={enabled[index] ? colors.primary : '#FFF'} /><Text style={styles.rowText}>{label}</Text></View>)}</DetailScreen>; }
+function Language() { const [language, setLanguage] = useState('العربية'); return <DetailScreen title="اللغة">{['العربية', 'English', 'Français'].map((item) => <Pressable key={item} onPress={() => setLanguage(item)} style={styles.row}><View style={[styles.radio, language === item && styles.radioActive]}>{language === item ? <View style={styles.radioDot} /> : null}</View><Text style={styles.rowText}>{item}</Text></Pressable>)}</DetailScreen>; }
+function Cards() { return <DetailScreen title="بطاقات الأبناء"><View style={styles.cardInfo}><Text style={styles.cardIcon}>◉</Text><View><Text style={styles.cardTitle}>بطاقة يوسف أحمد</Text><Text style={styles.cardSubtitle}>NFC · مرتبطة بالحساب</Text></View></View><View style={styles.cardInfo}><Text style={styles.cardIcon}>◉</Text><View><Text style={styles.cardTitle}>بطاقة ليان أحمد</Text><Text style={styles.cardSubtitle}>NFC · مرتبطة بالحساب</Text></View></View><Text style={styles.note}>برمجة أو تغيير البطاقة تتطلب جهازًا يدعم NFC ونسخة Development Build.</Text></DetailScreen>; }
+function Support() { return <DetailScreen title="المساعدة والدعم"><View style={styles.support}><Text style={styles.supportIcon}>💬</Text><Text style={styles.supportTitle}>كيف نقدر نساعدك؟</Text><Text style={styles.supportBody}>فريق الدعم متاح لمساعدتك في الرحلات والحسابات والبطاقات.</Text></View><PrimaryButton title="تواصل عبر واتساب" /><View style={styles.row}><Text style={styles.chevron}>‹</Text><Text style={styles.rowText}>الأسئلة الشائعة</Text></View><View style={styles.row}><Text style={styles.chevron}>‹</Text><Text style={styles.rowText}>سياسة الخصوصية</Text></View></DetailScreen>; }
+const styles = StyleSheet.create({
+  label: { color: colors.text, fontSize: 14, fontWeight: '800', textAlign: 'right', marginBottom: 7 }, input: { height: 52, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 16, paddingHorizontal: 14, color: colors.text }, button: { backgroundColor: colors.primary, borderRadius: 17, padding: 16, alignItems: 'center' }, buttonText: { color: '#FFF', fontSize: 16, fontWeight: '900' },
+  row: { minHeight: 61, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.surface, borderRadius: 17, padding: 14, borderWidth: 1, borderColor: colors.border }, rowText: { color: colors.text, fontSize: 15, fontWeight: '700', textAlign: 'right' }, radio: { width: 23, height: 23, borderRadius: 12, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }, radioActive: { borderColor: colors.primary }, radioDot: { width: 11, height: 11, borderRadius: 6, backgroundColor: colors.primary },
+  cardInfo: { flexDirection: 'row-reverse', alignItems: 'center', gap: 12, backgroundColor: colors.surface, borderRadius: 19, padding: 16, borderWidth: 1, borderColor: colors.border }, cardIcon: { width: 48, height: 48, lineHeight: 48, borderRadius: 15, textAlign: 'center', overflow: 'hidden', backgroundColor: colors.primarySoft, color: colors.primary, fontSize: 20 }, cardTitle: { color: colors.text, fontSize: 16, fontWeight: '800', textAlign: 'right' }, cardSubtitle: { color: colors.muted, fontSize: 12, marginTop: 4, textAlign: 'right' }, note: { color: colors.muted, fontSize: 12, lineHeight: 18, textAlign: 'right', writingDirection: 'rtl' },
+  support: { alignItems: 'center', backgroundColor: colors.surface, borderRadius: 22, padding: 24 }, supportIcon: { fontSize: 43 }, supportTitle: { color: colors.text, fontSize: 18, fontWeight: '900', marginTop: 10 }, supportBody: { color: colors.muted, fontSize: 13, lineHeight: 19, textAlign: 'center', marginTop: 6, writingDirection: 'rtl' }, chevron: { color: colors.muted, fontSize: 25 },
+});

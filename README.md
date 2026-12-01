@@ -1,56 +1,97 @@
-# Welcome to your Expo app 👋
+# RASED
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+نسخة عربية لتطبيق متابعة باصات المدارس، مبنية بـ React Native وExpo SDK 58 وتعمل على Android وiOS والويب.
 
-## Get started
+الخطة المعمارية والتنفيذية وقائمة متابعة الإنجاز موجودة في [خطة RASED الرئيسية](docs/RASED-MASTER-PLAN.md)، وهي المرجع المعتمد لتحديث حالة المشروع وقراراته.
 
-1. Install dependencies
+## الموجود حاليًا
 
-   ```bash
-   npm install
-   ```
+- لوحة رئيسية لولي الأمر وحالة الرحلة النشطة وإجراءات سريعة.
+- الرحلات السابقة والحالية مع التصفية حسب الطالب.
+- تتبع مباشر، تفاصيل الحافلة والسائق والمشرفة، ومسار الرحلة.
+- ملفات الأبناء والمدرسة وموقع المنزل.
+- الغياب والأذونات والتنبيهات.
+- محادثات المشرفين والمدرسة.
+- إعدادات الحساب واللغة والتنبيهات والبطاقات والدعم.
+- شاشة دخول حقيقية وتخزين آمن للجلسة وربط REST API ببيئة الاختبار.
 
-2. Start the app
+## التشغيل
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+يفضل استخدام Node.js 24 LTS، ثم:
 
 ```bash
-npm run reset-project
+npm install
+npm start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+بعد ظهور رمز QR افتح المشروع باستخدام Expo Go، أو استخدم:
 
-### Other setup steps
+```bash
+npm run android
+npm run ios
+npm run web
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## تطبيق المشرف
 
-## Learn more
+تطبيق RASED Supervisor منفصل داخل `supervisor/` حتى يمكن تشغيله واختباره بالتوازي مع تطبيق ولي الأمر:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+cd supervisor
+npm install
+npm start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+النسخة الحالية تسمح للمشرف ببدء رحلة الذهاب أو العودة، مشاهدة الأبناء والغياب والأذونات، تسجيل الصعود أو النزول أو الغياب، وإنهاء الرحلة. بيانات الدخول التجريبية محفوظة على السيرفر فقط وليست ضمن ملفات التطبيق العامة.
 
-## Join the community
+## فحوص الجودة
 
-Join our community of developers creating universal apps.
+```bash
+npm run lint
+npx tsc --noEmit
+npx expo-doctor
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## إعداد السيرفر
+
+انسخ `.env.example` إلى `.env.local` وأدخل القيم العامة الخاصة ببيئة الاختبار:
+
+```env
+EXPO_PUBLIC_API_URL=https://api.example.com/api/mobile
+EXPO_PUBLIC_CHAT_URL=https://api.example.com/chat
+EXPO_PUBLIC_USE_MOCKS=false
+EXPO_PUBLIC_REQUEST_TIMEOUT_MS=15000
+```
+
+متغيرات `EXPO_PUBLIC_` تظهر داخل نسخة التطبيق، لذلك لا تضع فيها كلمات مرور SSH أو مفاتيح خاصة أو أي server secret. رمز دخول المستخدم يُستلم من API بعد تسجيل الدخول ولا يُكتب في ملف البيئة.
+
+طبقة الاتصال موجودة في `src/services/api/`، ومسارات ولي الأمر الأساسية مربوطة طبقًا لتحليل التطبيق المرجعي.
+
+بيئة الاختبار الحالية متصلة عبر HTTPS على:
+
+```text
+https://omanbus-api.iegone.com
+```
+
+الـBackend موجود في `server/` ويعمل في Containers منفصلة لـFastify وPostgreSQL، مع Cloudflare Tunnel مستقل وJWT وrefresh token rotation.
+
+## Google Maps
+
+الخرائط الفعلية تعمل عبر `react-native-maps` على Android وiOS، وعبر Google Maps Embed على الويب. للاختبار داخل Expo Go لا تحتاج إعدادًا native إضافيًا. قبل بناء نسخة المتجر أضف مفاتيح مقيّدة في `.env.local`:
+
+```env
+EXPO_PUBLIC_GOOGLE_MAPS_WEB_KEY=
+GOOGLE_MAPS_ANDROID_API_KEY=
+GOOGLE_MAPS_IOS_API_KEY=
+```
+
+- مفتاح الويب: قيّده بـHTTP referrers وبـMaps Embed API فقط.
+- مفتاح Android: قيّده بالحزمة `com.iegone.rased` وبصمة SHA-1 وبـMaps SDK for Android فقط.
+- مفتاح iOS: قيّده بالـbundle ID `com.iegone.rased` وبـMaps SDK for iOS فقط.
+- Routes وPlaces وGeocoding ستعمل من خلال الـBackend بمفتاح server منفصل ومقيّد بعنوان IP، ولا يوضع هذا المفتاح في أي متغير `EXPO_PUBLIC_`.
+
+## الخطوات التالية للإنتاج
+
+1. ربط GPS حي من تطبيق المشرف مع سجل نقاط الرحلة.
+2. إضافة إشعارات Push لحالات صعود ونزول الطالب.
+3. إضافة اختبارات آلية، سياسة خصوصية، وبناء نسخ المتاجر.

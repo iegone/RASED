@@ -1,0 +1,13 @@
+[Unit]
+Description=OmanBus PostgreSQL backup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/omanbus
+ExecStart=/opt/omanbus/scripts/backup.sh
+UMask=0077
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

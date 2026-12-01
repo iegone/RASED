@@ -1,0 +1,64 @@
+name: omanbus
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: omanbus
+      POSTGRES_USER: omanbus
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omanbus -d omanbus"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  api:
+    build: .
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PORT: 3000
+      HOST: 0.0.0.0
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: omanbus
+      DATABASE_USER: omanbus
+      DATABASE_PASSWORD_FILE: /run/secrets/db_password
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+      REFRESH_SECRET_FILE: /run/secrets/refresh_secret
+      SEED_PARENT_PASSWORD_FILE: /run/secrets/seed_parent_password
+      SEED_PARENT_PHONE: "+96890000000"
+      CORS_ORIGINS: "https://omanbus.iegone.com,http://localhost:8081,http://127.0.0.1:8081,http://localhost:8082,http://127.0.0.1:8082,http://localhost:8090,http://127.0.0.1:8090"
+    secrets: [db_password, jwt_secret, refresh_secret, seed_parent_password]
+    ports:
+      - "127.0.0.1:8092:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    networks: [internal]
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  postgres_data:
+
+secrets:
+  db_password: { file: ./secrets/db_password.txt }
+  jwt_secret: { file: ./secrets/jwt_secret.txt }
+  refresh_secret: { file: ./secrets/refresh_secret.txt }
+  seed_parent_password: { file: ./secrets/seed_parent_password.txt }

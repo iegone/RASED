@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "RASED Supervisor",
+    "slug": "rased-supervisor",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/rased-logo.png",
+    "scheme": "rased-supervisor",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "icon": "./assets/images/rased-logo.png",
+      "bundleIdentifier": "com.iegone.rased.supervisor",
+      "config": { "usesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "com.iegone.rased.supervisor",
+      "adaptiveIcon": { "backgroundColor": "#075C54", "foregroundImage": "./assets/images/rased-logo.png" },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "output": "single", "favicon": "./assets/images/rased-logo.png" },
+    "plugins": ["expo-router", "expo-secure-store"],
+    "experiments": { "typedRoutes": true, "reactCompiler": true }
+  }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Run OmanBus PostgreSQL backup daily
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=10m
+Unit=omanbus-backup.service
+
+[Install]
+WantedBy=timers.target
