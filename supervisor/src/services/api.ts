@@ -1,4 +1,4 @@
-const baseUrl = (process.env.EXPO_PUBLIC_API_URL || 'https://omanbus-api.iegone.com').replace(/\/+$/, '');
+const baseUrl = (process.env.EXPO_PUBLIC_API_URL || 'https://rased-api.iegone.com').replace(/\/+$/, '');
 const timeoutMs = Number(process.env.EXPO_PUBLIC_REQUEST_TIMEOUT_MS || 15000);
 
 export class ApiError extends Error { constructor(message: string, public status: number) { super(message); } }
@@ -23,7 +23,7 @@ async function request<T>(path: string, options: Options = {}) {
 
 export type Session = { accessToken: string; refreshToken: string; expiresIn: number; user: { id: string; name: string; phone: string; role: 'supervisor' } };
 export type Vehicle = { id: string; number: string; plate: string; direction: 'go' | 'return' };
-export type Trip = { id: string; vehicleId: string; busNumber: string; plate: string; direction: 'go' | 'return'; status: 'active' | 'scheduled'; startedAt: string | null; latitude: number | null; longitude: number | null; updatedAt: string };
+export type Trip = { id: string; vehicleId: string; busNumber: string; plate: string; direction: 'go' | 'return'; status: 'active' | 'scheduled'; scheduledAt: string | null; startedAt: string | null; latitude: number | null; longitude: number | null; updatedAt: string };
 export type TripPermission = { id: string; type: string; permissionAt: string; notes: string | null; status: string };
 export type TripChild = { id: string; name: string; grade: string; classroom: string | null; emoji: string | null; currentStatus: string; tripStatus: string; boardedAt: string | null; droppedAt: string | null; absent: boolean; permissions: TripPermission[] };
 export type Dashboard = { vehicles: Vehicle[]; trip: Trip | null; children: TripChild[] };

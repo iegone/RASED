@@ -16,9 +16,10 @@
     },
     "android": {
       "package": "com.iegone.rased",
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#075C54",
-        "foregroundImage": "./assets/images/rased-logo.png"
+        "foregroundImage": "./assets/images/rased-adaptive-foreground-v2.png"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -29,19 +30,37 @@
     "plugins": [
       "expo-router",
       [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "-keep class * extends androidx.room.RoomDatabase { <init>(); }\n-keep class * extends androidx.work.InputMerger { <init>(); }"
+          }
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#0A554B",
-          "image": "./assets/images/rased-logo.png",
-          "imageWidth": 110
+          "image": "./assets/images/rased-splash-native.png",
+          "imageWidth": 230
         }
       ],
       "expo-image",
       "expo-secure-store"
     ],
     "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
-    }
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "864684be-f26f-4681-a749-dbb3c79c68a5"
+      }
+    },
+    "owner": "iegone"
   }
 }

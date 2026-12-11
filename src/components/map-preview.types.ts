@@ -1,7 +1,7 @@
 export type MapPreviewProps = {
   compact?: boolean;
-  latitude?: number;
-  longitude?: number;
+  latitude?: number | null;
+  longitude?: number | null;
   markerTitle?: string;
   interactive?: boolean;
   badgeLabel?: string;

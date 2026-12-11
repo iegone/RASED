@@ -38,7 +38,9 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 server/secrets/
+# Legacy filename remains ignored during the transition; new runs use RASED.
 .omanbus-test-credentials
+.rased-test-credentials
 
 # local reverse-engineering inputs (GitHub rejects large APK binaries)
 reference/*.apk

@@ -18,7 +18,7 @@ export function loadConfig() {
     host: value('HOST', '0.0.0.0'),
     database: {
       host: value('DATABASE_HOST', '127.0.0.1'), port: Number(value('DATABASE_PORT', '5432')),
-      database: value('DATABASE_NAME', 'omanbus'), user: value('DATABASE_USER', 'omanbus'), password: value('DATABASE_PASSWORD'),
+      database: value('DATABASE_NAME', 'rased'), user: value('DATABASE_USER', 'rased'), password: value('DATABASE_PASSWORD'),
     },
     jwtSecret: value('JWT_SECRET'), refreshSecret: value('REFRESH_SECRET'),
     seedParentPhone: value('SEED_PARENT_PHONE', '+96890000000'), seedParentPassword: value('SEED_PARENT_PASSWORD'),

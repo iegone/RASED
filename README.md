@@ -70,7 +70,13 @@ EXPO_PUBLIC_REQUEST_TIMEOUT_MS=15000
 بيئة الاختبار الحالية متصلة عبر HTTPS على:
 
 ```text
-https://omanbus-api.iegone.com
+https://rased-api.iegone.com
+```
+
+لوحة إدارة RASED منشورة على:
+
+```text
+https://rased.iegone.com
 ```
 
 الـBackend موجود في `server/` ويعمل في Containers منفصلة لـFastify وPostgreSQL، مع Cloudflare Tunnel مستقل وJWT وrefresh token rotation.

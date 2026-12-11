@@ -6,7 +6,7 @@ import { seed } from './seed.js';
 const config = loadConfig();
 const db = createDatabase(config);
 await migrate(db);
-await seed(db, config);
+if (process.env.SEED_ENABLED === 'true') await seed(db, config);
 const app = buildApp(config, db);
 
 const shutdown = async (signal: string) => { app.log.info({ signal }, 'Shutting down'); await app.close(); process.exit(0); };

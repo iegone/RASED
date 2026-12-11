@@ -9,11 +9,11 @@ RUN npm run build && npm prune --omit=dev
 FROM node:24.11.1-alpine AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
-RUN addgroup -S omanbus && adduser -S -G omanbus omanbus
-COPY --from=build --chown=omanbus:omanbus /app/package*.json ./
-COPY --from=build --chown=omanbus:omanbus /app/node_modules ./node_modules
-COPY --from=build --chown=omanbus:omanbus /app/dist ./dist
-COPY --chown=omanbus:omanbus migrations ./migrations
-USER omanbus
+RUN addgroup -S rased && adduser -S -G rased rased
+COPY --from=build --chown=rased:rased /app/package*.json ./
+COPY --from=build --chown=rased:rased /app/node_modules ./node_modules
+COPY --from=build --chown=rased:rased /app/dist ./dist
+COPY --chown=rased:rased migrations ./migrations
+USER rased
 EXPOSE 3000
 CMD ["node", "dist/server.js"]

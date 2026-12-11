@@ -4,14 +4,20 @@ import { defaultMapCoordinate, type MapPreviewProps } from '@/components/map-pre
 
 export function MapPreview({
   compact = false,
-  latitude = defaultMapCoordinate.latitude,
-  longitude = defaultMapCoordinate.longitude,
+  latitude,
+  longitude,
   markerTitle = 'موقع الحافلة',
   interactive = true,
   badgeLabel = 'مباشر',
 }: MapPreviewProps) {
+  const safeLatitude = typeof latitude === 'number' && Number.isFinite(latitude)
+    ? latitude
+    : defaultMapCoordinate.latitude;
+  const safeLongitude = typeof longitude === 'number' && Number.isFinite(longitude)
+    ? longitude
+    : defaultMapCoordinate.longitude;
   const key = process.env.EXPO_PUBLIC_GOOGLE_MAPS_WEB_KEY;
-  const query = encodeURIComponent(`${latitude},${longitude}`);
+  const query = encodeURIComponent(`${safeLatitude},${safeLongitude}`);
   const source = key
     ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(key)}&q=${query}&zoom=15`
     : `https://maps.google.com/maps?q=${query}&z=15&output=embed`;

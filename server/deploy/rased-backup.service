@@ -1,12 +1,12 @@
 [Unit]
-Description=OmanBus PostgreSQL backup
+Description=RASED PostgreSQL backup
 Requires=docker.service
 After=docker.service
 
 [Service]
 Type=oneshot
-WorkingDirectory=/opt/omanbus
-ExecStart=/opt/omanbus/scripts/backup.sh
+WorkingDirectory=/opt/rased
+ExecStart=/opt/rased/scripts/backup.sh
 UMask=0077
 Nice=10
 IOSchedulingClass=best-effort

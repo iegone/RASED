@@ -4,17 +4,17 @@ Fastify 5 + PostgreSQL backend for the RASED mobile applications.
 
 ## Production deployment
 
-- Installation directory: `/opt/omanbus`
+- Installation directory: `/opt/rased`
 - API origin: `http://127.0.0.1:8092`
-- Public URL: `https://omanbus-api.iegone.com`
-- Cloudflare tunnel: `omanbus` (`4206974e-2a31-4742-8fc0-2e893084eb90`)
-- Cloudflare service: `omanbus-cloudflared.service`
+- Public URL: `https://rased-api.iegone.com`
+- Cloudflare tunnel: `rased` (`4206974e-2a31-4742-8fc0-2e893084eb90`)
+- Cloudflare service: `rased-cloudflared.service`
 - PostgreSQL is available only on the private Compose network.
 
-The API and database run as the Compose project `omanbus`. Useful commands:
+The API and database run as the Compose project `rased`. Useful commands:
 
 ```bash
-cd /opt/omanbus
+cd /opt/rased
 docker compose ps
 docker compose logs -f api
 docker compose up -d --build
@@ -45,13 +45,13 @@ The initial parent phone is configured as `+96890000000`. Its generated password
 
 ## Backups
 
-`scripts/backup.sh` creates a compressed PostgreSQL dump and retains 14 days by default. The production backup directory is `/opt/omanbus/backups`; the directory is mode `700` and dumps are mode `600`.
+`scripts/backup.sh` creates a compressed PostgreSQL dump and retains 14 days by default. The production backup directory is `/opt/rased/backups`; the directory is mode `700` and dumps are mode `600`.
 
-Production uses `omanbus-backup.timer` to run it daily at 02:30 server time, with up to ten minutes of randomized delay. Check it with:
+Production uses `rased-backup.timer` to run it daily at 02:30 server time, with up to ten minutes of randomized delay. Check it with:
 
 ```bash
-systemctl status omanbus-backup.timer
-systemctl list-timers omanbus-backup.timer
+systemctl status rased-backup.timer
+systemctl list-timers rased-backup.timer
 ```
 
 ## API groups

@@ -1,17 +1,17 @@
-name: omanbus
+name: rased
 services:
   db:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: omanbus
-      POSTGRES_USER: omanbus
+      POSTGRES_DB: rased
+      POSTGRES_USER: rased
       POSTGRES_PASSWORD_FILE: /run/secrets/db_password
     secrets: [db_password]
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U omanbus -d omanbus"]
+      test: ["CMD-SHELL", "pg_isready -U rased -d rased"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -28,14 +28,15 @@ services:
       HOST: 0.0.0.0
       DATABASE_HOST: db
       DATABASE_PORT: 5432
-      DATABASE_NAME: omanbus
-      DATABASE_USER: omanbus
+      DATABASE_NAME: rased
+      DATABASE_USER: rased
       DATABASE_PASSWORD_FILE: /run/secrets/db_password
       JWT_SECRET_FILE: /run/secrets/jwt_secret
       REFRESH_SECRET_FILE: /run/secrets/refresh_secret
       SEED_PARENT_PASSWORD_FILE: /run/secrets/seed_parent_password
       SEED_PARENT_PHONE: "+96890000000"
-      CORS_ORIGINS: "https://omanbus.iegone.com,http://localhost:8081,http://127.0.0.1:8081,http://localhost:8082,http://127.0.0.1:8082,http://localhost:8090,http://127.0.0.1:8090"
+      SEED_ENABLED: "false"
+      CORS_ORIGINS: "https://rased.iegone.com,http://localhost:8081,http://127.0.0.1:8081,http://localhost:8082,http://127.0.0.1:8082,http://localhost:8090,http://127.0.0.1:8090"
     secrets: [db_password, jwt_secret, refresh_secret, seed_parent_password]
     ports:
       - "127.0.0.1:8092:3000"
